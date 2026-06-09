@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Slider } from "@/components/ui/slider"
 
 import MatrixInput from "../matrix/MatrixInput"
 
@@ -15,23 +15,16 @@ export default function StaticModelForm({ collapsed, data = {}, onChange }) {
       {/* SELECT NUMBER OF SECTORS */}
       <Card>
         <CardHeader>
-          <CardTitle>Отрасли</CardTitle>
+          <CardTitle>Отрасли ({n})</CardTitle>
         </CardHeader>
         <CardContent>
-          <Select value={String(n)} onValueChange={(val) => onChange({ n: Number(val) })}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-
-            <SelectContent>
-              {[2, 3, 4, 5, 6].map((num) => (
-                <SelectItem key={num} value={String(num)}>
-                  {num} отраслей
-                </SelectItem>
-              ))}
-            </SelectContent>
-
-          </Select>
+          <Slider
+            value={[n]}
+            onValueChange={(val) => onChange({ n: val[0] })}
+            min={2}
+            max={6}
+            step={1}
+          />
         </CardContent>
       </Card>
 
@@ -41,7 +34,7 @@ export default function StaticModelForm({ collapsed, data = {}, onChange }) {
           <CardTitle>Matrix A</CardTitle>
         </CardHeader>
         <CardContent>
-          <MatrixInput n={n} matrix={A} setMatrix={(m) => onChange({ A: m })} />
+          <MatrixInput n={n} matrix={A} setMatrix={(m) => onChange({ A: m })} matrixType="A" />
         </CardContent>
       </Card>
 
@@ -51,7 +44,7 @@ export default function StaticModelForm({ collapsed, data = {}, onChange }) {
           <CardTitle>Demand (d)</CardTitle>
         </CardHeader>
         <CardContent>
-          <MatrixInput n={n} vector matrix={d} setMatrix={(v) => onChange({ d: v })} />
+          <MatrixInput n={n} vector matrix={d} setMatrix={(v) => onChange({ d: v })} matrixType="d" />
         </CardContent>
       </Card>
     </div>
