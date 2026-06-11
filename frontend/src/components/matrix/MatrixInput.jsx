@@ -31,17 +31,6 @@ export default function MatrixInput({ n, matrix, setMatrix, vector = false, matr
   if (vector) {
     return (
       <div className="space-y-2">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs text-muted-foreground">Fill with random data</span>
-          <Button
-            onClick={handleRandomize}
-            variant="ghost"
-            size="icon-xs"
-            title="Generate random values"
-          >
-            <Dices className="h-3 w-3" />
-          </Button>
-        </div>
         {Array.from({ length: n }).map((_, i) => (
           <Input
             key={i}
@@ -56,17 +45,6 @@ export default function MatrixInput({ n, matrix, setMatrix, vector = false, matr
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs text-muted-foreground">Fill with random data</span>
-        <Button
-          onClick={handleRandomize}
-          variant="ghost"
-          size="icon-xs"
-          title="Generate random values"
-        >
-          <Dices className="h-3 w-3" />
-        </Button>
-      </div>
       <div
         className="grid gap-2"
         style={{
